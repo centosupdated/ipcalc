@@ -1,6 +1,6 @@
 Name: ipcalc
 Version: 0.2.4
-Release: 3%{?dist}
+Release: 4%{?dist}
 Summary: IP network address calculator
 
 # This is an updated version of ipcalc originally found
@@ -20,6 +20,7 @@ Conflicts: initscripts < 9.63
 Obsoletes:  ipcalculator < 0.41-20
 
 Patch1: 0001-fix-segfault-in-env-without-libmaxmind.so.patch
+Patch2: 0002-add-support-for-RFC3021.patch
 
 %description
 ipcalc provides a simple way to calculate IP information for a host
@@ -52,6 +53,9 @@ make check
 %{_mandir}/man1/ipcalc.1*
 
 %changelog
+* Thu Oct 10 2019 Martin Osvald <mosvald@redhat.com> - 0.2.4-4
+- Add support for RFC3021 (#1638834)
+
 * Fri Aug 03 2018 Martin Sehnoutka <msehnout@redhat.com> - 0.2.4-3
 - Fix segfault in the container environment
 
